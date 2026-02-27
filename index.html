@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Multi-Tab Sync Using Broadcast Channel API</title>
+</head>
+
+<body>
+    <main>
+        <h1>Multi-Tab Sync Using Broadcast Channel API</h1>
+
+        <p>Open this page in multiple tabs to see the synchronization in action.</p>
+
+        <input type="text" id="syncInput" placeholder="Type something to sync across tabs...">
+
+        <script>
+            const channel = new BroadcastChannel('sync_channel');
+
+            const input = document.getElementById('syncInput');
+
+            input.addEventListener('input', () => {
+                channel.postMessage(input.value);
+            });
+
+            channel.onmessage = (event) => {
+                input.value = event.data;
+            };
+
+            // channel.close();
+        </script>
+    </main>
+</body>
+
+</html>
